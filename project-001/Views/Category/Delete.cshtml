@@ -1,0 +1,28 @@
+﻿@model Category
+
+<form method="post">
+    <div class="border">
+        <input asp-for="Id" hidden />
+        <div class="row mb-4 text-center">
+            <h1 class="text-primary p-0">Delete Category</h1>
+            <hr class="border-1 border-dark" />
+        </div>
+        <div class="row mb-2">
+            <label asp-for="Name">Category Name</label>
+            <input asp-for="Name" disabled placeholder="category name" class="form-control" />
+        </div>
+        <div class="row mb-2">
+            <label asp-for="DisplayOrder">Display Order</label>
+            <input asp-for="DisplayOrder" disabled placeholder="category name" class="form-control" />
+        </div>
+        <div class="row pt-4">
+            <div class="col-md-6">
+                <button type="submit" class="btn btn-primary form-control">Delete</button>
+            </div>
+            <div class="col-md-6">
+                <a asp-controller="Category" asp-action="Index" type="button" class="btn btn-secondary form-control">Back to List</a>
+            </div>
+        </div>
+    </div>
+</form>
+

@@ -1,0 +1,50 @@
+﻿@model List<Product>
+
+<div class="container">
+    <div class="row">
+        <div class="col-6">
+            <h1 class="text-primary p-0">Product List</h1>
+        </div>
+        <div class="col-6 text-end">
+            <a asp-controller="Product" asp-action="UpInsert" class="btn btn-primary">
+                <i class="bi bi-plus-square"></i><span class="my-1">Create Product</span>
+            </a> 
+        </div>
+    </div>
+    <div>
+        <table class="table table-hover">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th colspan="2" class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach(var obj in Model)
+                {
+                    <tr>
+                        <td>@obj.Title</td>
+                        <td>@obj.Description</td>
+                        <td>@obj.Author</td>
+                        <td>@obj.Price</td>
+                        <td>
+                            <a asp-controller="Product" asp-action="UpInsert" asp-route-id="@obj.Id" class="btn btn-info">
+                                Edit
+                            </a>
+                        </td>
+                        <td>
+                            <a asp-action="Delete" class="btn btn-danger">
+                                Delete
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+
+</div>
